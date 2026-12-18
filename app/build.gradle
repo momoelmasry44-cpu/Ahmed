@@ -1,0 +1,27 @@
+plugins { id "com.android.application" }
+
+android {
+    namespace "com.ahmed.iqama"
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.ahmed.iqama"
+        minSdk 26
+        targetSdk 34
+        versionCode((System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger())
+        versionName "1.0"
+    }
+    signingConfigs {
+        // Fixed key so that a new build installs over the old one.
+        personal {
+            storeFile file("personal.keystore")
+            storePassword "iqama-personal"
+            keyAlias "iqama"
+            keyPassword "iqama-personal"
+        }
+    }
+    buildTypes { debug { signingConfig signingConfigs.personal } }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
